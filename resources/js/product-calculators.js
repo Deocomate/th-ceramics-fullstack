@@ -1,4 +1,4 @@
-const numberFormatter = new Intl.NumberFormat("vi-VN");
+const numberFormatter = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 });
 
 const formatNumber = (value) => numberFormatter.format(value);
 
@@ -434,8 +434,8 @@ const initWeightCalculator = (section) => {
         });
 
         const lossFactor = getLossFactor();
-        const roundedArea = Math.ceil(totalArea * lossFactor);
-        const roundedLength = Math.ceil(totalLength * lossFactor);
+        const roundedArea = totalArea * lossFactor;
+        const roundedLength = totalLength * lossFactor;
         const selectedTileOption = getSelectedTileOption();
         const roof = roofStyleSelect?.value || selectedTileOption?.dataset.roof || "";
         const tile = selectedTileOption?.dataset.tile || selectedTileOption?.textContent?.trim() || "";

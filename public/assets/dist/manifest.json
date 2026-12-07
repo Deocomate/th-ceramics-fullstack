@@ -50,14 +50,14 @@
             }
         },
         "app.min.js": {
-            "sha256": "808cdde3032fe7ad72b763e9a25a0c955433a5a257f10c7b389cff26c4c53cd5",
+            "sha256": "2e61c1c6fda38e84f97bea508eca69e4ecddad3b4e505432240e9dffb051f01a",
             "sources": {
                 "resources/js/app.js": "c0bc1c7b10e5562d51ee9470b361fd47e9cf5962b54912c2f2dddaa983244d40",
                 "resources/js/cart-ui.js": "da14e1212cbd41064ec6ac97039677f56d783395d99bee9e818cccf255b48bc0",
                 "resources/js/consultation-modal.js": "ddb7a726d5688681a5ef066cbf10836b254ab416adafeae5d565b5ab3b7a2330",
                 "resources/js/lightbox.js": "a1ef4a3eaf76a5ec67ed5eeba1423f9ff6bbc5d6fc994c170a452cddba6b9d04",
                 "resources/js/pagination-navigation.js": "16b1069b6d5e33f3977d742d0616017b77192395f3e39b1f7a40c10b8d7d3ff1",
-                "resources/js/product-calculators.js": "046a85c5e00528171813a9ea9c413c41a91f737a5dde343a8f44b9d0a0492f1c",
+                "resources/js/product-calculators.js": "e37e5717fad091c5cbe46e95d27a57f56c04db21b3e2f0c9bc2a1053295ddfd9",
                 "resources/js/product-detail.js": "4e51604c6236ba8fd58cd213a0800281523bd194ea087ab1615e3e6d49ba9c87",
                 "resources/js/product-guide-tabs.js": "bd71832ef92186ce74c91942a42f75ad88b53570ee02b8c572ed813453b6ccb5",
                 "resources/js/product-values.js": "cd93eaccebd9eb68cdec02cf3387eccaec06c4fdb309cd84906e1a06cdf9cd50",
