@@ -450,33 +450,28 @@ const initWeightCalculator = (section) => {
             diemCoeff = parseNumber(row?.diem || "0");
         }
 
-        const ngoiAm = Math.ceil(roundedArea * amCoeff);
-        const ngoiDuong = Math.ceil(roundedArea * duongCoeff);
-        const diem = Math.ceil(roundedLength * diemCoeff);
-        const resAm = section.querySelector("#res-am");
-        const resDuong = section.querySelector("#res-duong");
-        const resDiem = section.querySelector("#res-diem");
+        // Each diềm pair is one diềm âm and one diềm dương; they replace the plain
+        // tiles along the edge, so each tile count drops by its diềm count.
+        const diemAm = Math.ceil(roundedLength * diemCoeff);
+        const diemDuong = diemAm;
+        const ngoiAm = Math.max(0, Math.ceil(roundedArea * amCoeff) - diemAm);
+        const ngoiDuong = Math.max(0, Math.ceil(roundedArea * duongCoeff) - diemDuong);
 
-        if (resAm) {
-            const spans = resAm.querySelectorAll("span");
-            if (spans[1]) spans[1].textContent = `${formatNumber(roundedArea)} m²`;
-            if (spans[2]) spans[2].textContent = amCoeff > 0 ? `${amCoeff} viên/m²` : "-- viên/m²";
-            if (spans[3]) spans[3].textContent = `${formatNumber(ngoiAm)} viên`;
-        }
+        const renderRow = (id, measure, coeffText, quantity) => {
+            const spans = section.querySelector(id)?.querySelectorAll("span");
+            if (!spans) return;
+            if (spans[1]) spans[1].textContent = measure;
+            if (spans[2]) spans[2].textContent = coeffText;
+            if (spans[3]) spans[3].textContent = `${formatNumber(quantity)} viên`;
+        };
+        const areaText = `${formatNumber(roundedArea)} m²`;
+        const lengthText = `${formatNumber(roundedLength)} md`;
+        const diemCoeffText = diemCoeff > 0 ? `${diemCoeff} cặp/md` : "-- cặp/md";
 
-        if (resDuong) {
-            const spans = resDuong.querySelectorAll("span");
-            if (spans[1]) spans[1].textContent = `${formatNumber(roundedArea)} m²`;
-            if (spans[2]) spans[2].textContent = duongCoeff > 0 ? `${duongCoeff} viên/m²` : "-- viên/m²";
-            if (spans[3]) spans[3].textContent = `${formatNumber(ngoiDuong)} viên`;
-        }
-
-        if (resDiem) {
-            const spans = resDiem.querySelectorAll("span");
-            if (spans[1]) spans[1].textContent = `${formatNumber(roundedLength)} md`;
-            if (spans[2]) spans[2].textContent = diemCoeff > 0 ? `${diemCoeff} cặp/md` : "-- cặp/md";
-            if (spans[3]) spans[3].textContent = `${formatNumber(diem)} cặp`;
-        }
+        renderRow("#res-am", areaText, amCoeff > 0 ? `${amCoeff} viên/m²` : "-- viên/m²", ngoiAm);
+        renderRow("#res-duong", areaText, duongCoeff > 0 ? `${duongCoeff} viên/m²` : "-- viên/m²", ngoiDuong);
+        renderRow("#res-diem-am", lengthText, diemCoeffText, diemAm);
+        renderRow("#res-diem-duong", lengthText, diemCoeffText, diemDuong);
 
         syncPurchaseQuantity(ngoiAm);
         noticeTimer = showNotice(section.querySelector("#sync-notice"), noticeTimer);

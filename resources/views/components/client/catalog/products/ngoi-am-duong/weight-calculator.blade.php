@@ -177,16 +177,27 @@
                             <div class="col-span-3 md:col-span-3 text-right"><span
                                     class="text-primary font-extrabold text-[16px]">0 viên</span></div>
                         </div>
-                        <!-- Result Row: Diềm -->
-                        <div class="grid grid-cols-12 gap-4 items-center" id="res-diem">
+                        <!-- Result Row: Diềm âm -->
+                        <div class="grid grid-cols-12 gap-4 items-center" id="res-diem-am">
                             <div class="col-span-3 md:col-span-3"><span
-                                    class="text-primary/80 font-medium text-base">Diềm</span></div>
+                                    class="text-primary/80 font-medium text-base">Diềm âm</span></div>
                             <div class="col-span-3 md:col-span-2 text-right"><span
                                     class="text-primary/80 font-medium text-base">0 md</span></div>
                             <div class="col-span-3 md:col-span-4 text-center"><span
                                     class="text-primary/80 font-medium text-base">-- cặp/md</span></div>
                             <div class="col-span-3 md:col-span-3 text-right"><span
-                                    class="text-primary font-extrabold text-[16px]">0 cặp</span></div>
+                                    class="text-primary font-extrabold text-[16px]">0 viên</span></div>
+                        </div>
+                        <!-- Result Row: Diềm dương -->
+                        <div class="grid grid-cols-12 gap-4 items-center" id="res-diem-duong">
+                            <div class="col-span-3 md:col-span-3"><span
+                                    class="text-primary/80 font-medium text-base">Diềm dương</span></div>
+                            <div class="col-span-3 md:col-span-2 text-right"><span
+                                    class="text-primary/80 font-medium text-base">0 md</span></div>
+                            <div class="col-span-3 md:col-span-4 text-center"><span
+                                    class="text-primary/80 font-medium text-base">-- cặp/md</span></div>
+                            <div class="col-span-3 md:col-span-3 text-right"><span
+                                    class="text-primary font-extrabold text-[16px]">0 viên</span></div>
                         </div>
                     </div>
                     <hr class="border-black/10 mt-8 mb-8" />
