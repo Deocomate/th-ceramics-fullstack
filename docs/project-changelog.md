@@ -9,8 +9,13 @@
 - **Quy trình đặt hàng** is built in HTML from editable steps instead of the two SVG pictures (which stay in `public/assets/images` but are no longer used).
 - **Product detail pages** show the projects chosen for that product; a product with none still shows the 6 latest projects. Ngói âm dương, hài văn miếu and hài cổ show their own 3-step concrete/wooden roof installation guide with working roof tabs, and hide it when the product has none (the old placeholder steps are gone).
 - **Account**: changing the email on the account page asks to verify the new address; after verification customers land on the order page, or on the account page while online ordering is off; the Google buttons are hidden and the Google route refuses when the OAuth client is not configured; sign-in, sign-up, password reset and password change requests are rate limited.
+- **Admin › Dự án**: the list has search, a page size of 10/20/50/100, and checkboxes with select-all and bulk delete (`admin.du-an.bulk-destroy`, which also removes the images and the product links). The create and edit forms have one drag-and-drop gallery: drop or pick several images, drag or use the arrows to reorder, ★ to make an image the cover (the first image), and images removed from it are deleted on save. A project must keep at least one image.
+
+### Fixed
+- **Adding a project** no longer fails with a server error when the form is sent twice: the save button locks while uploading, and the slug is chosen just before saving and chosen again if it was taken meanwhile.
 
 ### Added
+- **Project area** (`du_an.dien_tich`, m²): optional field in the project forms, shown in the admin list and on the project page.
 - **One-command deploy** (`scripts/deploy.ps1`, `scripts/deploy.sh`) with database backup, health check and automatic code rollback.
 - **Admin › Giao diện › Quy trình đặt hàng** (`admin.pages.ordering_process.*`, table `page_ordering_process`): steps with optional branches. Until it is first saved, the page shows the original process.
 - **"Nội dung riêng của trang chi tiết"** card on every product edit page (`admin.products.detail-extras.update`): projects for the product (table `product_projects`) and, for the three tile lines, installation steps with images (`products.installation_steps`). Both new tables are in the content archive.

@@ -1,7 +1,24 @@
 @php
     $duAn = $duAn ?? null;
     $isEdit = isset($duAn);
+    $fileField = $isEdit ? 'new_images' : 'images';
+    $existingImages = $isEdit ? array_values(array_filter((array) $duAn->images, 'is_string')) : [];
+    $galleryItems = array_map(fn (string $path) => [
+        'token' => 'e:'.$path,
+        'url' => \App\Support\AssetPath::url($path),
+    ], $existingImages);
+    $areaValue = old('dien_tich', $duAn?->dien_tich !== null ? rtrim(rtrim((string) $duAn->dien_tich, '0'), '.') : '');
 @endphp
+
+@if ($errors->any())
+    <div class="mb-6 px-4 py-3 rounded-lg border border-red-200 bg-red-50 text-sm text-red-700">
+        <ul class="list-disc pl-5 space-y-0.5">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
     <!-- CỘT THÔNG TIN CHUNG -->
@@ -26,7 +43,17 @@
             </div>
             <div>
                 <label class="block text-sm font-semibold text-gray-700 mb-2">Năm thực hiện</label>
-                <input type="number" name="nam" value="{{ old('nam', $duAn->nam ?? '') }}" placeholder="VD: 2024" class="w-full px-4 py-2.5 text-sm border rounded-lg focus:border-[#A31D1D] outline-none">
+                <input type="number" name="nam" value="{{ old('nam', $duAn->nam ?? '') }}" placeholder="VD: 2024" min="1900" max="2100" class="w-full px-4 py-2.5 text-sm border rounded-lg focus:border-[#A31D1D] outline-none">
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-5">
+            <div class="col-span-2 sm:col-span-1">
+                <label for="dien_tich" class="block text-sm font-semibold text-gray-700 mb-2">Diện tích</label>
+                <div class="relative">
+                    <input type="number" id="dien_tich" name="dien_tich" value="{{ $areaValue }}" min="0" step="0.01" inputmode="decimal" placeholder="VD: 1250"
+                        class="w-full pl-4 pr-12 py-2.5 text-sm border rounded-lg focus:border-[#A31D1D] outline-none">
+                    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-gray-500 pointer-events-none">m²</span>
+                </div>
             </div>
         </div>
         <div>
@@ -36,94 +63,257 @@
     </div>
 
     <!-- CỘT HÌNH ẢNH -->
-    <div class="flex flex-col h-full border border-gray-200 rounded-xl p-6 bg-gray-50/50">
+    <div class="border border-gray-200 rounded-xl p-5 bg-gray-50/50" data-project-gallery>
+        <div class="flex items-baseline justify-between gap-3 mb-1">
+            <label class="block text-sm font-semibold text-gray-700">Hình ảnh dự án <span class="text-red-500">*</span></label>
+            <span class="text-xs text-gray-500"><span data-gallery-count>{{ count($galleryItems) }}</span> ảnh</span>
+        </div>
+        <p class="text-xs text-gray-500 mb-4">Kéo thả để sắp xếp. Ảnh đầu tiên là <strong>ảnh bìa</strong>; bấm ★ trên ảnh bất kỳ để đặt làm ảnh bìa.</p>
+
+        <div class="relative flex flex-col items-center justify-center gap-2 px-4 py-6 mb-4 text-center border-2 border-dashed border-gray-300 rounded-xl bg-white cursor-pointer transition-colors hover:border-[#A31D1D] focus-within:border-[#A31D1D]" data-gallery-dropzone>
+            <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.9A5 5 0 1115.9 6h.1a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+            <p class="text-sm text-gray-700"><strong class="text-[#A31D1D]">Kéo ảnh vào đây</strong> hoặc bấm để chọn</p>
+            <p class="text-xs text-gray-400">JPG, PNG, WEBP, HEIC · có thể chọn nhiều ảnh · ảnh được tự nén về WebP</p>
+            <input type="file" name="{{ $fileField }}[]" multiple accept="image/jpeg,image/png,image/webp" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" aria-label="Chọn ảnh dự án" data-gallery-input>
+        </div>
+        <p class="hidden mb-3 text-xs text-[#A31D1D]" data-gallery-status aria-live="polite"></p>
+
+        <input type="hidden" name="image_order_sent" value="1">
+        <div data-gallery-order></div>
+
+        <ul class="grid grid-cols-3 sm:grid-cols-4 gap-3" data-gallery-list></ul>
+        <p class="py-8 text-center text-xs text-gray-400" data-gallery-empty>Chưa có ảnh nào</p>
+
+        <template data-gallery-item-template>
+            <li class="group relative aspect-square rounded-lg overflow-hidden bg-gray-100 border-2 border-transparent shadow-sm cursor-grab active:cursor-grabbing select-none" draggable="true" data-gallery-item>
+                <img src="" alt="" class="w-full h-full object-cover pointer-events-none" data-gallery-img>
+                <span class="hidden absolute top-1.5 left-1.5 px-2 py-0.5 rounded bg-[#A31D1D] text-white text-[10px] font-bold shadow" data-gallery-cover-badge>Ảnh bìa</span>
+                <span class="hidden absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold shadow" data-gallery-new-badge>Mới</span>
+                <span class="absolute bottom-1.5 right-1.5 min-w-[1.25rem] px-1 py-0.5 rounded bg-black/60 text-white text-[10px] font-bold text-center" data-gallery-position></span>
+                <div class="absolute top-1.5 right-1.5 flex gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 transition-opacity">
+                    <button type="button" class="w-7 h-7 flex items-center justify-center rounded-full bg-white/90 text-amber-500 hover:bg-white shadow text-sm" title="Đặt làm ảnh bìa" data-gallery-make-cover>★</button>
+                    <button type="button" class="w-7 h-7 flex items-center justify-center rounded-full bg-white/90 text-gray-600 hover:bg-white shadow" title="Lên trước" data-gallery-move="-1">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+                    <button type="button" class="w-7 h-7 flex items-center justify-center rounded-full bg-white/90 text-gray-600 hover:bg-white shadow" title="Ra sau" data-gallery-move="1">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                    <button type="button" class="w-7 h-7 flex items-center justify-center rounded-full bg-red-600 text-white hover:bg-red-700 shadow" title="Bỏ ảnh này" data-gallery-remove>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </li>
+        </template>
+        <script type="application/json" data-gallery-initial>@json($galleryItems)</script>
         @if($isEdit)
-            <label class="block text-sm font-semibold text-gray-700 mb-2">Thêm Hình Ảnh Mới</label>
-            <div class="relative mb-4">
-                <input type="file" id="multipleImagesInput" name="new_images[]" multiple accept="image/*" class="w-full text-sm border border-gray-300 rounded-lg p-1.5 cursor-pointer bg-white" onchange="handleMultipleFiles(event)">
-            </div>
-            @error('new_images.*') <p class="mb-4 text-xs text-red-600">{{ $message }}</p> @enderror
-            <div class="flex-1 bg-white border border-gray-200 rounded-xl p-4 overflow-y-auto shadow-inner flex flex-col min-h-[250px]">
-                <div id="multiple-preview-container" class="grid grid-cols-3 sm:grid-cols-4 gap-3">
-                    <div id="empty-preview-state" class="col-span-full h-full min-h-[180px] flex items-center justify-center text-gray-400 text-xs">Chưa chọn thêm ảnh nào</div>
-                </div>
-            </div>
-        @else
-            <label class="block text-sm font-semibold text-gray-700 mb-2">Hình ảnh dự án <span class="text-red-500">*</span></label>
-            <p class="text-xs text-gray-500 mb-4">Chọn 1 hoặc nhiều ảnh của dự án (Ảnh đầu tiên sẽ làm ảnh bìa).</p>
-            <div class="relative mb-4">
-                <input type="file" id="multipleImagesInput" name="images[]" multiple required accept="image/*" class="w-full text-sm border border-gray-300 rounded-lg p-1.5 cursor-pointer bg-white" onchange="handleMultipleFiles(event)">
-            </div>
-            @error('images') <p class="mb-4 text-xs text-red-600">{{ $message }}</p> @enderror
-            <div class="flex-1 bg-white border border-gray-200 rounded-xl p-4 overflow-y-auto shadow-inner flex flex-col min-h-[250px]">
-                <div id="multiple-preview-container" class="grid grid-cols-3 sm:grid-cols-4 gap-3">
-                    <div id="empty-preview-state" class="col-span-full h-full min-h-[180px] flex flex-col items-center justify-center text-center text-gray-400 text-xs gap-2">
-                        <span>Chưa có ảnh nào</span>
-                    </div>
-                </div>
-            </div>
+            <p class="mt-3 text-[11px] text-gray-400">Ảnh bị bỏ khỏi danh sách sẽ được xóa khi bấm “Lưu Thay Đổi”.</p>
         @endif
     </div>
 </div>
 
 <div class="pt-6 mt-8 flex justify-end gap-3 border-t border-gray-100">
     <a href="{{ route('admin.du-an.index') }}" class="px-6 py-2.5 text-sm font-semibold text-gray-600 bg-gray-100 rounded-lg">{{ $isEdit ? 'Hủy bỏ' : 'Hủy' }}</a>
-    <button type="submit" class="px-8 py-2.5 text-sm font-bold text-white rounded-lg shadow-sm" style="background:#A31D1D;">{{ $isEdit ? 'Lưu Thay Đổi' : 'Lưu Dự Án' }}</button>
+    <button type="submit" class="px-8 py-2.5 text-sm font-bold text-white rounded-lg shadow-sm disabled:opacity-60 disabled:cursor-wait" style="background:#A31D1D;" data-project-submit>{{ $isEdit ? 'Lưu Thay Đổi' : 'Lưu Dự Án' }}</button>
 </div>
 
 @push('scripts')
 <script>
-    let selectedFiles = [];
-    const multipleImagesInput = document.getElementById('multipleImagesInput');
-    const previewContainer = document.getElementById('multiple-preview-container');
-    const emptyState = document.getElementById('empty-preview-state');
+(function () {
+    const root = document.querySelector('[data-project-gallery]');
+    if (!root) return;
+    const form = root.closest('form');
+    const input = root.querySelector('[data-gallery-input]');
+    const dropzone = root.querySelector('[data-gallery-dropzone]');
+    const list = root.querySelector('[data-gallery-list]');
+    const empty = root.querySelector('[data-gallery-empty]');
+    const orderBox = root.querySelector('[data-gallery-order]');
+    const status = root.querySelector('[data-gallery-status]');
+    const countLabel = root.querySelector('[data-gallery-count]');
+    const template = root.querySelector('[data-gallery-item-template]');
+    const submitButton = form.querySelector('[data-project-submit]');
+    const optimizer = () => window.AdminImageOptimizer;
 
-    function handleMultipleFiles(event) {
-        const files = Array.from(event.target.files);
-        if (files.length > 0) {
-            selectedFiles = selectedFiles.concat(files);
-            updateFileInput();
-            renderPreviews();
-        }
+    // Each item is an existing image ({token: "e:<path>"}) or a new file ({file}).
+    let items = JSON.parse(root.querySelector('[data-gallery-initial]').textContent || '[]');
+    let dragIndex = null;
+    let pending = 0;
+
+    function setStatus(text) {
+        status.textContent = text || '';
+        status.classList.toggle('hidden', !text);
     }
 
-    function renderPreviews() {
-        previewContainer.querySelectorAll('.image-preview-item').forEach(i => i.remove());
-        if (selectedFiles.length === 0) {
-            emptyState.style.display = 'flex';
-        } else {
-            emptyState.style.display = 'none';
-            selectedFiles.forEach((file, index) => {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const div = document.createElement('div');
-                    div.className = 'image-preview-item relative aspect-square rounded-lg overflow-hidden bg-gray-100 group shadow-sm border border-gray-200';
-                    div.innerHTML = `<img src="${e.target.result}" class="w-full h-full object-contain">
-                                     <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity backdrop-blur-[2px]">
-                                        <button type="button" onclick="removeFile(${index})" class="w-8 h-8 bg-red-600 text-white rounded-full flex items-center justify-center hover:bg-red-700 transition-colors shadow-sm" title="Bỏ ảnh này">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                                        </button>
-                                     </div>`;
-                    previewContainer.appendChild(div);
-                };
-                reader.readAsDataURL(file);
-            });
-        }
-    }
-
-    function removeFile(index) {
-        selectedFiles.splice(index, 1);
-        updateFileInput();
-        renderPreviews();
-    }
-
-    function updateFileInput() {
+    function syncInput() {
+        // The file input carries the new files in list order; the order
+        // tokens refer to them by their position in that input.
         const dt = new DataTransfer();
-        selectedFiles.forEach(f => dt.items.add(f));
-        multipleImagesInput.files = dt.files;
-        if (window.AdminImageOptimizer && typeof window.AdminImageOptimizer.rememberFiles === 'function') {
-            window.AdminImageOptimizer.rememberFiles(multipleImagesInput);
-        }
+        const tokens = [];
+        items.forEach((item) => {
+            if (item.file) {
+                tokens.push('n:' + dt.items.length);
+                dt.items.add(item.file);
+            } else {
+                tokens.push(item.token);
+            }
+        });
+        input.files = dt.files;
+        optimizer()?.rememberFiles?.(input);
+        orderBox.replaceChildren(...tokens.map((token) => {
+            const hidden = document.createElement('input');
+            hidden.type = 'hidden';
+            hidden.name = 'image_order[]';
+            hidden.value = token;
+            return hidden;
+        }));
     }
+
+    function render() {
+        list.replaceChildren(...items.map((item, index) => {
+            const node = template.content.firstElementChild.cloneNode(true);
+            node.dataset.index = index;
+            node.querySelector('[data-gallery-img]').src = item.url;
+            node.querySelector('[data-gallery-position]').textContent = index + 1;
+            node.querySelector('[data-gallery-cover-badge]').classList.toggle('hidden', index !== 0);
+            node.querySelector('[data-gallery-new-badge]').classList.toggle('hidden', !item.file);
+            node.classList.toggle('border-[#A31D1D]', index === 0);
+            node.querySelector('[data-gallery-make-cover]').classList.toggle('hidden', index === 0);
+            node.querySelector('[data-gallery-move="-1"]').disabled = index === 0;
+            node.querySelector('[data-gallery-move="1"]').disabled = index === items.length - 1;
+            return node;
+        }));
+        empty.classList.toggle('hidden', items.length > 0);
+        countLabel.textContent = items.length;
+        syncInput();
+    }
+
+    function move(from, to) {
+        if (to < 0 || to >= items.length || from === to) return;
+        const [item] = items.splice(from, 1);
+        items.splice(to, 0, item);
+        render();
+    }
+
+    async function addFiles(fileList) {
+        const files = Array.from(fileList || []).filter((file) => optimizer()?.isImageFile ? optimizer().isImageFile(file) : file.type.startsWith('image/'));
+        if (!files.length) {
+            setStatus('Chỉ nhận tệp ảnh (JPG, PNG, WEBP, HEIC).');
+            return;
+        }
+        pending++;
+        setStatus(`Đang xử lý ${files.length} ảnh…`);
+        const work = (async () => {
+            const failed = [];
+            for (const file of files) {
+                try {
+                    const processed = optimizer()?.processFile ? await optimizer().processFile(file, input) : file;
+                    items.push({ file: processed, url: URL.createObjectURL(processed) });
+                    render();
+                } catch (error) {
+                    failed.push(file.name);
+                }
+            }
+            setStatus(failed.length ? `Không đọc được: ${failed.join(', ')}` : '');
+        })().finally(() => { pending--; });
+        optimizer()?.trackPending?.(form, work);
+        await work;
+    }
+
+    // Selecting files: take them out of the input and into the gallery. This
+    // runs on window (before the shared optimizer's document listener), so the
+    // gallery compresses the files itself and keeps the input in step.
+    window.addEventListener('change', (event) => {
+        if (event.target !== input) return;
+        event.stopImmediatePropagation();
+        const chosen = Array.from(input.files || []);
+        syncInput();
+        if (chosen.length) addFiles(chosen);
+    }, true);
+
+    ['dragenter', 'dragover'].forEach((type) => dropzone.addEventListener(type, (event) => {
+        if (!event.dataTransfer?.types?.includes('Files')) return;
+        event.preventDefault();
+        dropzone.classList.add('border-[#A31D1D]', 'bg-[#A31D1D]/5');
+    }));
+    ['dragleave', 'drop'].forEach((type) => dropzone.addEventListener(type, () => {
+        dropzone.classList.remove('border-[#A31D1D]', 'bg-[#A31D1D]/5');
+    }));
+    dropzone.addEventListener('drop', (event) => {
+        if (!event.dataTransfer?.files?.length) return;
+        event.preventDefault();
+        addFiles(event.dataTransfer.files);
+    });
+
+    list.addEventListener('click', (event) => {
+        const button = event.target.closest('button');
+        const node = event.target.closest('[data-gallery-item]');
+        if (!button || !node) return;
+        const index = Number(node.dataset.index);
+        if (button.matches('[data-gallery-make-cover]')) move(index, 0);
+        else if (button.matches('[data-gallery-move]')) move(index, index + Number(button.dataset.galleryMove));
+        else if (button.matches('[data-gallery-remove]')) {
+            const [removed] = items.splice(index, 1);
+            if (removed?.file) URL.revokeObjectURL(removed.url);
+            render();
+        }
+    });
+
+    list.addEventListener('dragstart', (event) => {
+        const node = event.target.closest('[data-gallery-item]');
+        if (!node) return;
+        dragIndex = Number(node.dataset.index);
+        event.dataTransfer.effectAllowed = 'move';
+        event.dataTransfer.setData('text/plain', String(dragIndex));
+        requestAnimationFrame(() => node.classList.add('opacity-40'));
+    });
+    list.addEventListener('dragover', (event) => {
+        if (dragIndex === null) return;
+        event.preventDefault();
+        const node = event.target.closest('[data-gallery-item]');
+        list.querySelectorAll('[data-gallery-item]').forEach((item) => item.classList.toggle('ring-2', item === node));
+        list.querySelectorAll('[data-gallery-item]').forEach((item) => item.classList.toggle('ring-[#A31D1D]', item === node));
+    });
+    list.addEventListener('drop', (event) => {
+        if (dragIndex === null) return;
+        event.preventDefault();
+        const node = event.target.closest('[data-gallery-item]');
+        const from = dragIndex;
+        dragIndex = null;
+        if (node) move(from, Number(node.dataset.index)); else render();
+    });
+    list.addEventListener('dragend', () => {
+        if (dragIndex !== null) { dragIndex = null; render(); }
+    });
+
+    // Block a second submission while the first one is uploading.
+    submitButton?.addEventListener('click', (event) => {
+        if (form.dataset.submitting) {
+            event.preventDefault();
+            return;
+        }
+        if (!items.length) {
+            event.preventDefault();
+            setStatus('Hãy thêm ít nhất một ảnh cho dự án.');
+            dropzone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+        if (pending) {
+            event.preventDefault();
+            setStatus('Ảnh đang được xử lý, hãy đợi một chút rồi lưu.');
+            return;
+        }
+        if (!form.checkValidity()) return;
+        form.dataset.submitting = '1';
+        setTimeout(() => {
+            submitButton.disabled = true;
+            submitButton.dataset.label = submitButton.textContent;
+            submitButton.textContent = 'Đang lưu…';
+        }, 0);
+    });
+    form.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && form.dataset.submitting && event.target.tagName === 'INPUT') event.preventDefault();
+    });
+
+    render();
+})();
 </script>
 @endpush

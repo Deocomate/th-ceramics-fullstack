@@ -16,6 +16,7 @@ class Project extends Model
         'dia_diem',
         'san_pham',
         'nam',
+        'dien_tich',
         'images',
         'danh_muc_du_an_id',
         'slug',
@@ -26,6 +27,7 @@ class Project extends Model
         return [
             'images' => 'array',
             'nam' => 'integer',
+            'dien_tich' => 'decimal:2',
         ];
     }
 
@@ -37,5 +39,18 @@ class Project extends Model
     public function danhMuc(): BelongsTo
     {
         return $this->category();
+    }
+
+    /** Area for display, e.g. "1.250 m²" or "85,5 m²"; null when unknown. */
+    public function formattedArea(): ?string
+    {
+        if ($this->dien_tich === null || $this->dien_tich === '') {
+            return null;
+        }
+
+        $area = (float) $this->dien_tich;
+        $decimals = floor($area) == $area ? 0 : (round($area, 1) == $area ? 1 : 2);
+
+        return number_format($area, $decimals, ',', '.').' m²';
     }
 }

@@ -63,6 +63,7 @@ Route::prefix('du-an')->name('du-an.')->group(function () {
     Route::get('/', [ProjectController::class, 'index'])->name('index');
     Route::get('/create', [ProjectController::class, 'create'])->name('create');
     Route::post('/', [ProjectController::class, 'store'])->name('store');
+    Route::delete('/bulk', [ProjectController::class, 'destroyMany'])->name('bulk-destroy');
     Route::get('/{id}/edit', [ProjectController::class, 'edit'])->name('edit');
     Route::put('/{id}', [ProjectController::class, 'update'])->name('update');
     Route::delete('/{id}', [ProjectController::class, 'destroy'])->name('destroy');

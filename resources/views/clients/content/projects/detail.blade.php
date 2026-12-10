@@ -58,6 +58,13 @@
       <span class="text-sm font-arima text-primary font-medium">{{ $project->nam }}</span>
     </div>
     @endif
+    @if($project->formattedArea())
+    <div class="flex items-center gap-3">
+      <span class="text-[11px] font-bold text-primary/50 uppercase tracking-widest">Diện tích</span>
+      <span class="w-px h-4 bg-primary/20"></span>
+      <span class="text-sm font-arima text-primary font-medium">{{ $project->formattedArea() }}</span>
+    </div>
+    @endif
     <div class="flex items-center gap-3">
       <span class="text-[11px] font-bold text-primary/50 uppercase tracking-widest">Sản phẩm</span>
       <span class="w-px h-4 bg-primary/20"></span>
