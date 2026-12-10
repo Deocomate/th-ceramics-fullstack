@@ -7,6 +7,9 @@
 - **Zalo** uses the blue Zalo icon (`public/assets/images/zalo-icon.svg`), the floating button now shows on desktop too, and both showroom address blocks have a "Chat Zalo" button.
 - **Contact form email** sets Reply-To to the customer's address.
 
+### Added
+- **One-command deploy** (`scripts/deploy.ps1`, `scripts/deploy.sh`) with database backup, health check and automatic code rollback.
+
 ## 0.7.0 (2026-10-12)
 
 ### Added

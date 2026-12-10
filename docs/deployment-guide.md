@@ -13,20 +13,30 @@ For the demo, use the deployment root and SSH identity recorded in the private d
 
 Keep full SQL, media, environment and code backups in a private directory outside the deployment root. Download SQL/media backups and compare SHA-256 before local replacement. Credentials belong in the existing server environment or a private temporary MySQL options file, never shell arguments or Git.
 
-During deployment, enter maintenance, create a final full SQL snapshot, then:
+### Deploy from a developer machine
 
-```bash
-cd "$DEPLOY_ROOT"
-git pull --ff-only origin main
-composer install --no-dev --optimize-autoloader --no-interaction
-php artisan optimize:clear
-php artisan migrate --force
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
-php artisan queue:restart
-php artisan up
+Push `main`, then run from the repository root on Windows:
+
+```powershell
+.\scripts\deploy.ps1 -DryRun   # list the commits and steps, change nothing
+.\scripts\deploy.ps1           # run the tests, then deploy
 ```
+
+[`scripts/deploy.ps1`](../scripts/deploy.ps1) refuses to run unless the local checkout equals `origin/main` with no uncommitted changes (`-SkipTests` skips the local test run). It connects over SSH and runs [`scripts/deploy.sh`](../scripts/deploy.sh) from the commit being deployed. That script backs up the database to `../backups/deploys/` beside the deployment root (the last ten are kept), runs `composer install` only when `composer.lock` changed, enters maintenance only for dependency or migration changes, migrates, rebuilds caches and requests `/up`. It stops before touching anything when tracked files were edited on the server.
+
+One-time setup: add this to `~/.ssh/config`, taking the account from the private deployment report. Without an SSH key, `ssh` asks for the password on each deploy.
+
+```
+Host th-demo
+    HostName demo.thceramics.vn
+    User <site-account>
+```
+
+The script does not back up media and does not run one-time data commands; do those by hand when a release needs them.
+
+### Rollback
+
+A failed deploy without new migrations restores the previous revision by itself. With new migrations the site stays in maintenance and the script prints the previous revision and the database backup. On the server: `git reset --hard <previous>`, `composer install --no-dev --optimize-autoloader --no-interaction`, import that backup with the `mysql` client using a private options file, run `php artisan optimize:clear`, then `config:cache`, `route:cache`, `view:cache` and `php artisan up`.
 
 The legacy catalog conversion is a one-time step and the demo database was converted on 2026-10-07, so routine deployments skip `scripts/migrate-legacy-catalog.php`. Its `--verify` mode compares the canonical tables with the frozen legacy tables and reports a mismatch for every product edited in admin after the conversion; that output is expected and is not a deployment failure. Only a database that still has an empty `products` table needs the conversion: rehearse it on a restored copy with the [catalog runbook](product-refactor-runbook.md), then run `--apply --backup=/absolute/private/path/final-database.sql.gz` followed by `--verify` right after `migrate`.
 
