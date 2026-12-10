@@ -39,6 +39,7 @@ use App\Domains\Media\Console\PrivatizeMediaCommand;
 use App\Domains\Protection\Http\Support\ProtectionExemption;
 use App\Domains\Protection\Infrastructure\ProtectionSettings;
 use App\Support\AdminNavigation;
+use App\Support\EmbedMailLogo;
 use App\View\Components\Client\Shared\OutstandingValue;
 use App\View\Components\Client\Shared\ProductCard;
 use App\View\Components\Client\Shared\ProductDetailContainer;
@@ -47,7 +48,9 @@ use App\View\Components\Client\Shared\Works;
 use App\View\Components\Client\Shared\WorksSimple;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Mail\Events\MessageSending;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -146,6 +149,8 @@ class AppServiceProvider extends ServiceProvider
                 ] : null,
             ] : null);
         });
+
+        Event::listen(MessageSending::class, EmbedMailLogo::class);
 
         ContentViewComposer::boot();
 

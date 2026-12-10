@@ -120,7 +120,9 @@ return [
     'markdown' => [
         'theme' => 'default',
 
+        // Searched in order: a component in the first path overrides the published one.
         'paths' => [
+            resource_path('views/components/mail'),
             resource_path('views/components/vendor/mail'),
         ],
     ],

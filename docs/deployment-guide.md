@@ -156,6 +156,8 @@ MAIL_FROM_ADDRESS=noreply@th-ceramics.com
 MAIL_FROM_NAME="${APP_NAME}"
 ```
 
+To stay out of spam folders, send from a mailbox on the site's own domain (not a free or unrelated Gmail account) and publish that domain's SPF, DKIM and DMARC records for the server that sends. The header logo travels inside each message, so mail does not depend on the site's image hotlink rules.
+
 ### 4. Database Setup
 
 ```bash
