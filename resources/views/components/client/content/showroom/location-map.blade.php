@@ -1,8 +1,5 @@
-<!-- Section: Fullscreen image -->
-<section class="w-full lg:pt-8">
-  <img
-    src="{{ asset('assets/images/showroom-map.webp') }}"
-    alt="Showroom Full Image"
-    class="block w-full h-auto object-cover"
-  />
+<!-- Section: Google Maps -->
+<section class="w-full max-w-[1920px] mx-auto px-6 lg:px-[8%] pb-16">
+  <x-client.shared.google-map address="18 Giang Cao, Bát Tràng, Gia Lâm, Hà Nội"
+    title="Bản đồ đến showroom Thanh Hải Ceramics" class="h-[360px] lg:h-[520px]" />
 </section>

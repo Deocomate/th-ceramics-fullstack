@@ -14,7 +14,6 @@ class ShowroomController extends Controller
 
         return view('clients.content.showroom.index', [
             'showroomImages' => collect($trangChu?->showroom_images ?? [])->values(),
-            'showroomContent' => $trangChu?->showroom_noidung,
         ]);
     }
 }

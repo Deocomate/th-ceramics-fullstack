@@ -10,7 +10,7 @@
 
     <x-client.content.showroom.hero-banner />
     <x-client.content.showroom.main-content :showroom-images="$showroomImages" />
-    <x-client.content.showroom.display-slider :showroom-images="$showroomImages" :showroom-content="$showroomContent" />
+    <x-client.content.showroom.display-slider :showroom-images="$showroomImages" />
     <x-client.content.showroom.location-map />
     <x-client.content.shared.newsletter />
 

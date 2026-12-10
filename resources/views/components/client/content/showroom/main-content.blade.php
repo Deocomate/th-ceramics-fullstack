@@ -44,6 +44,19 @@
         <span class="font-extrabold text-[13px]">Liên hệ ngay</span>
       </a>
       <a
+        href="{{ $globalContact?->zalo_link ?: 'https://zalo.me/0966558808' }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bg-[#0068FF] hover:bg-[#0057d6] text-white flex flex-col items-center justify-center py-4 px-8 min-w-[180px] w-full transition-colors shadow-lg"
+      >
+        <img
+          src="{{ asset('assets/images/zalo-icon.svg') }}"
+          alt=""
+          class="mb-1.5 shrink-0 w-6 h-6 rounded-md ring-1 ring-white"
+        />
+        <span class="font-extrabold text-[13px]">Chat Zalo</span>
+      </a>
+      <a
         href="https://maps.google.com/?q=18+Giang+Cao,+Bat+Trang,+Gia+Lam,+Ha+Noi"
         target="_blank"
         class="bg-primary hover:bg-[#3d3f38] text-white flex flex-col items-center justify-center py-4 px-8 min-w-[180px] w-full transition-colors border-2 border-[#DF8828]"

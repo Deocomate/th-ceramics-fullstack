@@ -105,7 +105,7 @@
                 <div class="flex items-center gap-5">
                     <a href="{{ $globalContact->zalo_link ?? 'https://zalo.me/0966558808' }}" target="_blank"
                         class="w-[66px] h-[66px] rounded-full bg-[#EBDDD0] flex items-center justify-center text-secondary flex-shrink-0 shadow-sm border border-secondary/10 hover:scale-105 transition-transform">
-                        <img src="{{ asset('assets/images/zalo.png') }}" alt="Zalo"
+                        <img src="{{ asset('assets/images/zalo-icon.svg') }}" alt="Zalo"
                             class="w-[80%] h-[80%] object-cover">
                     </a>
                     <div>

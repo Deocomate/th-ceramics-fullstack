@@ -1,5 +1,12 @@
 # Project Changelog
 
+## Unreleased
+
+### Changed
+- **Liên hệ and Showroom** show embedded Google Maps instead of static map pictures; the admin contact page no longer has the map picture upload.
+- **Zalo** uses the blue Zalo icon (`public/assets/images/zalo-icon.svg`), the floating button now shows on desktop too, and both showroom address blocks have a "Chat Zalo" button.
+- **Contact form email** sets Reply-To to the customer's address.
+
 ## 0.7.0 (2026-10-12)
 
 ### Added

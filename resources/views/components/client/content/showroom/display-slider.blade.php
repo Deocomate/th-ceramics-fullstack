@@ -1,7 +1,4 @@
-@props([
-    'showroomImages' => null,
-    'showroomContent' => null,
-])
+@props(['showroomImages' => null])
 
 @php
   $slides = collect($showroomImages ?? [])->values();
@@ -48,7 +45,7 @@
     <div class="w-[85%] md:w-full mx-auto md:mx-0 flex flex-col gap-5 text-xs mb-8 text-white">
       <div class="grid grid-cols-[100px_1fr] md:grid-cols-[100px_1fr] gap-4 items-start">
         <span class="font-medium tracking-[0.1em] uppercase text-xs mt-[3px] text-white">ĐỊA CHỈ</span>
-        <span class="font-semibold text-sm leading-snug w-full max-w-[320px] text-white">{{ $showroomContent ?? '10 ngõ 252 - Thôn 3, Giang Cao, Bát Tràng, Hà Nội' }}</span>
+        <span class="font-semibold text-sm leading-snug w-full max-w-[320px] text-white">18 Giang Cao, Bát Tràng, Gia Lâm, Hà Nội</span>
       </div>
       <div class="grid grid-cols-[100px_1fr] md:grid-cols-[100px_1fr] gap-4 items-center mt-2">
         <span class="font-medium tracking-[0.1em] uppercase text-xs text-white">ĐIỆN THOẠI</span>
@@ -69,7 +66,20 @@
         <span class="font-extrabold text-[13px]">Liên hệ ngay</span>
       </a>
       <a
-        href="https://maps.google.com/?q=10+ngo+252+Thon+3,+Giang+Cao,+Bat+Trang,+Gia+Lam,+Ha+Noi"
+        href="{{ $globalContact?->zalo_link ?: 'https://zalo.me/0966558808' }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bg-[#0068FF] hover:bg-[#0057d6] text-white flex flex-col items-center justify-center py-4 px-8 min-w-[180px] w-full transition-colors shadow-lg"
+      >
+        <img
+          src="{{ asset('assets/images/zalo-icon.svg') }}"
+          alt=""
+          class="mb-1.5 shrink-0 w-6 h-6 rounded-md ring-1 ring-white"
+        />
+        <span class="font-extrabold text-[13px]">Chat Zalo</span>
+      </a>
+      <a
+        href="https://maps.google.com/?q=18+Giang+Cao,+Bat+Trang,+Gia+Lam,+Ha+Noi"
         target="_blank"
         class="bg-primary hover:bg-[#3d3f38] text-white flex flex-col items-center justify-center py-4 px-8 min-w-[180px] w-full transition-colors border-2 border-[#DF8828]"
       >

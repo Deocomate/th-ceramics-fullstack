@@ -18,7 +18,9 @@ test('contact form queues email and redirects back to contact page', function ()
         ->assertSessionHas('success');
 
     Mail::assertQueued(ContactFormMail::class, function (ContactFormMail $mail) {
-        return $mail->data['email'] === 'khach@example.com'
+        return $mail->hasTo('gshaithanh@gmail.com')
+            && $mail->hasReplyTo('khach@example.com')
+            && $mail->data['email'] === 'khach@example.com'
             && $mail->data['phone'] === '0909123456';
     });
 });

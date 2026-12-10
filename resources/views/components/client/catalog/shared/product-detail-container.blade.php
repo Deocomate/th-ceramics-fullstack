@@ -137,7 +137,7 @@
       </div>
       <a href="{{ $zaloLink }}" target="_blank" rel="noopener" class="flex items-center gap-5">
         <div class="w-[66px] h-[66px] rounded-full bg-[#EBDDD0] flex items-center justify-center text-secondary flex-shrink-0 shadow-sm border border-secondary/10">
-          <img src="{{ asset('assets/images/zalo.png') }}" alt="Zalo" class="w-[80%] h-[80%] object-cover" />
+          <img src="{{ asset('assets/images/zalo-icon.svg') }}" alt="Zalo" class="w-[80%] h-[80%] object-cover" />
         </div>
         <div>
           <p class="text-secondary font-semibold text-lg md:text-[20px] font-archivo leading-[32px]">Chat với chúng tôi</p>

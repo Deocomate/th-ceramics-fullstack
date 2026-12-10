@@ -37,13 +37,9 @@
           </div>
 
           @if(!empty($contact->zalo_link))
-            <a href="{{ $contact->zalo_link }}" target="_blank" class="flex items-center gap-5">
+            <a href="{{ $contact->zalo_link }}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-5">
               <div class="w-16 h-16 rounded-full bg-[#3D3E39] flex items-center justify-center flex-shrink-0">
-                @if(!empty($contact->zalo_image))
-                  <img src="{{ asset('storage/' . $contact->zalo_image) }}" alt="Zalo" class="w-12 h-12 rounded-full object-cover" />
-                @else
-                  <img src="{{ asset('assets/images/zalo2.png') }}" alt="Zalo" class="w-12 h-12 rounded-full object-cover" />
-                @endif
+                <img src="{{ asset('assets/images/zalo-icon.svg') }}" alt="Zalo" class="w-10 h-10" />
               </div>
               <div class="flex-1">
                 <span class="text-white text-[18px] lg:text-xl font-semibold font-archivo leading-7">Chat với chúng tôi</span>
@@ -52,7 +48,7 @@
           @else
             <div class="flex items-center gap-5">
               <div class="w-16 h-16 rounded-full bg-[#3D3E39] flex items-center justify-center flex-shrink-0">
-                <img src="{{ asset('assets/images/zalo2.png') }}" alt="Zalo" class="w-12 h-12 rounded-full object-cover" />
+                <img src="{{ asset('assets/images/zalo-icon.svg') }}" alt="Zalo" class="w-10 h-10" />
               </div>
               <div class="flex-1">
                 <span class="text-white text-[18px] lg:text-xl font-semibold font-archivo leading-7">Chat với chúng tôi</span>
@@ -115,15 +111,11 @@
         </div>
       </div>
 
-      <!-- Right Image (Map) -->
+      <!-- Right: Google Map -->
       <div
-        class="relative mt-10 h-[420px] overflow-hidden bg-gray-900 lg:absolute lg:top-0 lg:right-0 lg:mt-0 lg:h-full lg:w-1/2"
-        data-aos="fade-left">
-        <div class="h-full w-full lg:absolute lg:left-0 lg:top-0 lg:w-[50vw] lg:h-full">
-          @if(!empty($contact->map_image))
-            <img src="{{ asset('storage/' . $contact->map_image) }}" alt="Contact Map" class="w-full h-full object-cover object-center" />
-          @endif
-        </div>
+        class="relative mt-10 h-[420px] overflow-hidden bg-gray-900 lg:absolute lg:top-0 lg:right-0 lg:mt-0 lg:h-full lg:w-1/2">
+        <x-client.shared.google-map address="18 Giang Cao, Bát Tràng, Gia Lâm, Hà Nội"
+          title="Bản đồ đến Thanh Hải Ceramics" class="h-full" />
       </div>
     </div>
 </x-client.layouts.main>

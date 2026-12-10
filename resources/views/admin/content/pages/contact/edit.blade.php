@@ -27,9 +27,9 @@
                 </div>
             @endif
 
-            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
-                {{-- Left Column: Text & Contact Info --}}
-                <div class="lg:col-span-3 space-y-6">
+            <div class="grid grid-cols-1 gap-8">
+                {{-- Text & Contact Info --}}
+                <div class="space-y-6">
                     <div>
                         <label for="hotline" class="block text-sm font-semibold text-gray-700 mb-2">Hotline</label>
                         <input type="text" id="hotline" name="hotline"
@@ -67,40 +67,6 @@
                     </div>
                 </div>
 
-                {{-- Right Column: Media --}}
-                <div class="lg:col-span-2 space-y-6">
-                    {{-- Map Image --}}
-                    <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-3">Ảnh bản đồ</label>
-                        <div
-                            class="aspect-video w-full rounded-xl border-2 border-dashed border-gray-300 bg-gray-50
-                                    flex items-center justify-center overflow-hidden relative group
-                                    hover:bg-gray-100 transition-colors">
-                            @php
-                                // Hỗ trợ hiển thị ảnh mặc định từ seeder (assets/...) hoặc ảnh upload thực tế từ storage
-                                $mapUrl = $contactPage->map_image
-                                    ? (str_starts_with($contactPage->map_image, 'assets/')
-                                        ? asset($contactPage->map_image)
-                                        : asset('storage/' . $contactPage->map_image))
-                                    : 'https://placehold.co/800x450?text=Chua+co+anh+ban+do';
-                            @endphp
-                            <img id="preview-map_image" src="{{ $mapUrl }}" class="w-full h-full object-cover">
-
-                            <div
-                                class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity
-                                        flex items-center justify-center">
-                                <span class="text-white text-xs font-medium px-3 py-1.5 bg-black/50 rounded-lg">Thay đổi
-                                    ảnh</span>
-                            </div>
-                            <input type="file" name="map_image" accept="image/*"
-                                onchange="previewImage(event, 'preview-map_image')"
-                                class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
-                        </div>
-                        @error('map_image')
-                            <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
-                        @enderror
-                    </div>
-                </div>
             </div>
 
             <div class="pt-4 flex justify-end border-t border-gray-100">
@@ -112,19 +78,4 @@
             </div>
         </form>
     </div>
-
-    @push('scripts')
-        <script>
-            function previewImage(event, targetId) {
-                const file = event.target.files[0];
-                if (file) {
-                    const objectUrl = URL.createObjectURL(file);
-                    document.getElementById(targetId).src = objectUrl;
-                    document.getElementById(targetId).onload = function() {
-                        URL.revokeObjectURL(objectUrl);
-                    };
-                }
-            }
-        </script>
-    @endpush
 </x-admin.layouts.app>

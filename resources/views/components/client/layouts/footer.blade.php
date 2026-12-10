@@ -182,8 +182,8 @@
         </button>
 
         <a href="{{ $zaloLink }}" target="_blank" rel="noopener noreferrer" aria-label="Hỗ trợ Zalo"
-            class="md:hidden w-12 h-12 rounded-full bg-[#EBDDD0] shadow-lg ring-1 ring-black/10 flex items-center justify-center transition-transform duration-300 active:scale-95">
-            <img src="{{ asset('assets/images/zalo.png') }}" alt="Zalo" class="w-8 h-8 object-contain" />
+            class="w-12 h-12 rounded-full bg-white shadow-lg ring-1 ring-black/10 flex items-center justify-center transition-transform duration-300 active:scale-95 md:hover:scale-105">
+            <img src="{{ asset('assets/images/zalo-icon.svg') }}" alt="Zalo" class="w-9 h-9" />
         </a>
     </div>
 </footer>
