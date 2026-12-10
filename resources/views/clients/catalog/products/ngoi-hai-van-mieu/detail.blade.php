@@ -76,8 +76,9 @@
 />
 
 <x-client.catalog.shared.journey-video :video="$journeyVideo ?? null" :hide-title="true" />
-<x-client.content.shared.works-simple :show-nav="true" />
+<x-client.content.shared.works-simple :show-nav="true" :product="$product" />
 <x-client.catalog.products.ngoi-hai-van-mieu.calculator :image="$sizeImage" :label1="'Ngói trên mái gỗ'" :rate1="$dinhMuc->first() && $dinhMuc->first()->ngoi_tren_mai_go ? $dinhMuc->first()->ngoi_tren_mai_go . ' viên/m²' : '125 viên/m²'" :label2="'Ngói trên mái bê tông'" :rate2="$dinhMuc->first() && $dinhMuc->first()->ngoi_tren_mai_be_tong ? $dinhMuc->first()->ngoi_tren_mai_be_tong . ' viên/m²' : '75 viên/m²'" />
+<x-client.catalog.shared.roof-installation-guide :steps="\App\Domains\Catalog\Domain\ProductInstallationSteps::filled($product->installation_steps)" />
 <x-client.content.shared.fabrication-process :images="$parentConfig?->images ?? []" />
 <x-client.content.shared.outstanding-value />
 <x-client.content.shared.custom-design-process />

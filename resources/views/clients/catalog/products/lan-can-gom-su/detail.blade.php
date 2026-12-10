@@ -77,7 +77,7 @@
     />
 
     <x-client.catalog.shared.journey-video :video="$journeyVideo ?? null" />
-    <x-client.content.shared.works-simple />
+    <x-client.content.shared.works-simple :product="$product" />
 
     <!-- Product Description Section -->
     <section id="bang-kich-thuoc" class="w-[85%] max-w-[1320px] mx-auto pb-16 lg:pb-24 pt-0 md:pt-4">

@@ -17,11 +17,13 @@ return [
         'den_gom_su', 'den_gom_su_anh', 'den_vuon_gom_su_ct', 'phan_loai_den_vuon_gom_su_ct',
         'danh_muc_du_an', 'du_an', 'danh_muc_tin_tuc', 'tin_tuc', 'thi_cong', 'catalog',
         'trang_chu', 've_chung_toi', 'giai_thuong_thanh_tuu', 'gia_tri_vuot_troi',
-        'page_factory', 'page_contact', 'page_faq', 'faqs', 'trang_du_an',
+        'page_factory', 'page_contact', 'page_faq', 'faqs', 'trang_du_an', 'page_ordering_process',
         // The refactor keeps legacy rows during the compatibility window.
         'products', 'product_variants', 'product_media', 'product_display_options',
         'product_legacy_ids', 'variant_legacy_ids',
         'product_public_ids', 'variant_public_ids',
+        // Links a product to the projects shown on its detail page.
+        'product_projects',
     ],
     // Used only to identify an export from a mixed schema. Keep this explicit:
     // page configuration tables are shared by both schema generations.

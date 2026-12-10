@@ -14,6 +14,9 @@ test('ngoi am duong detail renders local calculator applications and installatio
         'size_image' => 'assets/images/ngoi-am-duong-size.webp',
         'is_delete' => false,
     ]);
+    $product->forceFill(['installation_steps' => [
+        'be_tong' => [['title' => 'Chống thấm mái', 'image' => null]],
+    ]])->save();
 
     DinhMucNgoiAmDuong::query()->create([
         'roof_type' => 'Mái gỗ',

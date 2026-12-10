@@ -54,7 +54,7 @@
   />
 
   <x-client.catalog.shared.journey-video :video="$journeyVideo ?? null" />
-  <x-client.content.shared.works />
+  <x-client.content.shared.works :product="$product" />
 
   <section class="w-full md:w-[85%] max-w-[1320px] mx-auto pb-16 lg:pb-20">
     <div class="text-center mb-8" data-aos="fade-up">

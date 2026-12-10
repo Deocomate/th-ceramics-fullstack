@@ -49,14 +49,28 @@ class UserProfileController extends Controller
     {
         $user = Auth::user();
         $validated = $request->validated();
+        $emailChanged = mb_strtolower($validated['email']) !== mb_strtolower((string) $user->email);
 
-        $user->update([
+        $user->fill([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'phone' => $validated['phone'] ?? null,
             'gender' => $validated['gender'] ?? null,
             'birth_year' => $validated['birth_year'] ?? null,
         ]);
+
+        // A new address has to be proven before orders and receipts go to it.
+        if ($emailChanged) {
+            $user->email_verified_at = null;
+        }
+        $user->save();
+
+        if ($emailChanged) {
+            $user->sendEmailVerificationNotification();
+
+            return redirect()->route('verification.notice')
+                ->with('success', 'Email đã được cập nhật. Vui lòng kiểm tra hộp thư mới để xác thực lại tài khoản.');
+        }
 
         return back()->with('success_profile', 'Cập nhật thông tin tài khoản thành công.');
     }

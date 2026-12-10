@@ -50,9 +50,9 @@
             }
         },
         "app.min.js": {
-            "sha256": "08c340381a83d904f20eca6e0a22e854ef799f0830e132e27a1b2c10add26c31",
+            "sha256": "168f73b3d5dd7e0452e1a4bcf94a832f3e09cac4ba98bda53e90e7255a668df8",
             "sources": {
-                "resources/js/app.js": "c0bc1c7b10e5562d51ee9470b361fd47e9cf5962b54912c2f2dddaa983244d40",
+                "resources/js/app.js": "cf4d91ecc59550d2b0146a497bcf246338c57b8ae526426acba412b890929313",
                 "resources/js/cart-ui.js": "da14e1212cbd41064ec6ac97039677f56d783395d99bee9e818cccf255b48bc0",
                 "resources/js/consultation-modal.js": "ddb7a726d5688681a5ef066cbf10836b254ab416adafeae5d565b5ab3b7a2330",
                 "resources/js/lightbox.js": "a1ef4a3eaf76a5ec67ed5eeba1423f9ff6bbc5d6fc994c170a452cddba6b9d04",
@@ -61,6 +61,7 @@
                 "resources/js/product-detail.js": "4e51604c6236ba8fd58cd213a0800281523bd194ea087ab1615e3e6d49ba9c87",
                 "resources/js/product-guide-tabs.js": "bd71832ef92186ce74c91942a42f75ad88b53570ee02b8c572ed813453b6ccb5",
                 "resources/js/product-values.js": "cd93eaccebd9eb68cdec02cf3387eccaec06c4fdb309cd84906e1a06cdf9cd50",
+                "resources/js/roof-installation-tabs.js": "87802b8ca98da16b39c45a7a59b18fce2d0e2b9900a2f746739f3d456ec23837",
                 "resources/js/weight-calculator-sticky-bar.js": "6479d4a79df274ed785fbba4bb23a18f58cc70b92d70c474966c22cc89119284",
                 "resources/js/works-carousel.js": "82da31ffe2f75a29fdd801e9b1897fc81619eab4273c9933688e2afe19a0cfdb",
                 "resources/js/youtube-embed.js": "7429a9efbd800e00d52d6a11061fbdc4c449167cacadff8812f196c2248b622a"

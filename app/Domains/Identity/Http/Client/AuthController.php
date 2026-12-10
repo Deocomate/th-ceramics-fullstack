@@ -2,6 +2,7 @@
 
 namespace App\Domains\Identity\Http\Client;
 
+use App\Domains\Commerce\Application\Ports\EcommerceStatusPort;
 use App\Domains\Identity\Domain\IdentityPolicy;
 use App\Domains\Identity\Domain\Role;
 use App\Domains\Identity\Http\Requests\Client\ForgotPasswordRequest;
@@ -129,7 +130,20 @@ class AuthController extends Controller
      */
     public function redirectToGoogle()
     {
+        if (! self::googleSignInConfigured()) {
+            return redirect()->route('client.auth.login')
+                ->withErrors(['error' => 'Đăng nhập bằng Google đang tạm ngưng. Vui lòng đăng nhập bằng email.']);
+        }
+
         return Socialite::driver('google')->redirect();
+    }
+
+    /** Google sign-in is offered only when its OAuth client is configured. */
+    public static function googleSignInConfigured(): bool
+    {
+        return filled(config('services.google.client_id'))
+            && filled(config('services.google.client_secret'))
+            && filled(config('services.google.redirect'));
     }
 
     /**
@@ -285,7 +299,7 @@ class AuthController extends Controller
     public function verifyNotice()
     {
         if (auth()->user()->hasVerifiedEmail()) {
-            return redirect()->route('client.dich-vu.trang-thai-don-hang')
+            return redirect()->to($this->accountHome())
                 ->with('success', 'Email đã được xác thực thành công.');
         }
 
@@ -296,7 +310,7 @@ class AuthController extends Controller
     {
         $request->fulfill();
 
-        return redirect()->route('client.dich-vu.trang-thai-don-hang')
+        return redirect()->to($this->accountHome())
             ->with('success', 'Email đã được xác thực thành công.');
     }
 
@@ -310,12 +324,23 @@ class AuthController extends Controller
     public function resendVerification(Request $request)
     {
         if ($request->user()->hasVerifiedEmail()) {
-            return redirect()->route('client.dich-vu.trang-thai-don-hang');
+            return redirect()->to($this->accountHome());
         }
 
         $request->user()->sendEmailVerificationNotification();
 
         return back()->with('success', 'Email xác thực đã được gửi lại.');
+    }
+
+    /**
+     * Where a verified customer lands: their orders while online ordering is
+     * open, otherwise their account page (the order page is closed then).
+     */
+    private function accountHome(): string
+    {
+        return app(EcommerceStatusPort::class)->enabled()
+            ? route('client.dich-vu.trang-thai-don-hang')
+            : route('client.auth.profile');
     }
 
     private function passwordStatusMessage(string $status): string

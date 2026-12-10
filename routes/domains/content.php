@@ -10,6 +10,7 @@ use App\Domains\Content\Http\Admin\HomePageConfigController;
 use App\Domains\Content\Http\Admin\InstallationGuideController;
 use App\Domains\Content\Http\Admin\NewsArticleController;
 use App\Domains\Content\Http\Admin\NewsCategoryController;
+use App\Domains\Content\Http\Admin\OrderingProcessPageController;
 use App\Domains\Content\Http\Admin\ProjectCategoryController;
 use App\Domains\Content\Http\Admin\ProjectController;
 use App\Domains\Content\Http\Admin\ProjectPageConfigController;
@@ -38,6 +39,9 @@ Route::prefix('pages')->name('pages.')->group(function () {
     Route::get('faq', [FaqPageController::class, 'edit'])->name('faq.edit');
     Route::put('faq', [FaqPageController::class, 'update'])->name('faq.update');
     Route::resource('faqs', FaqController::class)->except(['show']);
+
+    Route::get('quy-trinh-dat-hang', [OrderingProcessPageController::class, 'edit'])->name('ordering_process.edit');
+    Route::put('quy-trinh-dat-hang', [OrderingProcessPageController::class, 'update'])->name('ordering_process.update');
 });
 
 // ── Danh Mục Dự Án ──────────────────────────────────────────────

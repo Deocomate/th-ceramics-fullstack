@@ -33,6 +33,7 @@ use App\Domains\Catalog\Http\Admin\PhuKienNgoiController;
 use App\Domains\Catalog\Http\Admin\PhuKienNgoiCtController;
 use App\Domains\Catalog\Http\Admin\ProductBulkRenameController;
 use App\Domains\Catalog\Http\Admin\ProductCopyController;
+use App\Domains\Catalog\Http\Admin\ProductDetailExtrasController;
 use App\Domains\Catalog\Http\Admin\ProductPriorityController;
 use Illuminate\Support\Facades\Route;
 
@@ -46,6 +47,9 @@ Route::post('api/products/{type}/bulk-rename', [ProductBulkRenameController::cla
     ->name('products.bulk-rename');
 Route::put('api/products/{type}/priority', [ProductPriorityController::class, 'update'])
     ->name('products.priority.update');
+Route::put('products/{type}/{id}/detail-extras', [ProductDetailExtrasController::class, 'update'])
+    ->whereNumber('id')
+    ->name('products.detail-extras.update');
 
 // ── Product Types Routes ────────────────────────────────────────────────
 // 1. Ngói Âm Dương

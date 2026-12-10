@@ -67,10 +67,11 @@ class UserProfileTest extends TestCase
             'birth_year' => 1995,
         ]);
 
-        $response->assertRedirect();
-        $response->assertSessionHas('success_profile', 'Cập nhật thông tin tài khoản thành công.');
+        // A new email has to be verified again before the account is used.
+        $response->assertRedirect(route('verification.notice'));
 
         $freshUser = $user->fresh();
+        $this->assertFalse($freshUser->hasVerifiedEmail());
         $this->assertSame('Tên Mới', $freshUser->name);
         $this->assertSame('tenmoi@example.com', $freshUser->email);
         $this->assertSame('0902222222', $freshUser->phone);

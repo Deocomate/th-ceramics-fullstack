@@ -7,6 +7,7 @@ import { initCartUi, openCartModal, showCartToast } from "./cart-ui.js";
 import { initConsultationModal } from "./consultation-modal.js";
 import { initInlineVideoShells } from "./youtube-embed.js";
 import { initProductGuideTabs } from "./product-guide-tabs.js";
+import { initRoofInstallationTabs } from "./roof-installation-tabs.js";
 import { initWeightCalculatorStickyBar } from "./weight-calculator-sticky-bar.js";
 import { initPaginationNavigation } from "./pagination-navigation.js";
 
@@ -477,6 +478,7 @@ const initSharedScripts = () => {
     initWorksCarousels();
     initLightbox();
     initProductGuideTabs();
+    initRoofInstallationTabs();
     initWeightCalculatorStickyBar();
     initPaginationNavigation(initProductSectionCarousels);
 };

@@ -30,7 +30,7 @@
   />
 
   <x-client.catalog.shared.journey-video :video="$journeyVideo ?? null" :hide-title="true" />
-  <x-client.content.shared.works />
+  <x-client.content.shared.works :product="$product" />
 
   @if($product->size_image || (!empty($product->size_des) && is_array($product->size_des)))
   <section id="bang-kich-thuoc" class="w-[85%] max-w-[1320px] mx-auto pb-[40px] md:pb-16" data-aos="fade-up">

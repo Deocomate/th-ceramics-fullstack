@@ -11,12 +11,12 @@ class Product extends Model
 {
     protected $fillable = [
         'type_key', 'category_type', 'legacy_type', 'legacy_id', 'name', 'color', 'des', 'size', 'size_image',
-        'size_des', 'video', 'dinh_muc', 'weight', 'priority', 'is_delete',
+        'size_des', 'video', 'dinh_muc', 'weight', 'installation_steps', 'priority', 'is_delete',
     ];
 
     protected function casts(): array
     {
-        return ['des' => 'array', 'size_des' => 'array', 'is_delete' => 'boolean'];
+        return ['des' => 'array', 'size_des' => 'array', 'installation_steps' => 'array', 'is_delete' => 'boolean'];
     }
 
     protected static function booted(): void

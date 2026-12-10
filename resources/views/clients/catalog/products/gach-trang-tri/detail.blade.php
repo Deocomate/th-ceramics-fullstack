@@ -72,7 +72,7 @@
 />
 
 <x-client.catalog.shared.journey-video :video="$journeyVideo ?? null" :hide-title="true" />
-<x-client.content.shared.works-simple :show-nav="true" />
+<x-client.content.shared.works-simple :show-nav="true" :product="$product" />
 <x-client.catalog.shared.quantity-calculator
     :image="$sizeImage"
     :dinhMuc="$dinhMuc"

@@ -7,7 +7,7 @@
     ]" wrapper-class="py-10 lg:py-12" list-class="flex text-sm text-primary gap-2 lg:gap-4 items-center" link-class="hover:text-secondary transition-colors font-medium" current-class="text-primary font-normal underline decoration-primary underline-offset-4" separator-class="" separator-style="chevron" />
     <div class="flex flex-col lg:flex-row gap-12 mb-0 lg:mb-12">
       <x-client.shared.customer-service.sidebar :active-process="true" />
-      <x-client.content.customer-service.order-process-content />
+      <x-client.content.customer-service.order-process-content :intro="$intro ?? null" :steps="$steps ?? []" />
     </div>
   </div>
   <x-client.shared.faq-contact />

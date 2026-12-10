@@ -61,7 +61,7 @@
 
 <x-client.catalog.shared.journey-video :video="$journeyVideo ?? null" :hide-title="true" />
 
-<x-client.content.shared.works />
+<x-client.content.shared.works :product="$product" />
 
 <section id="bang-kich-thuoc" class="w-[85%] max-w-[1320px] mx-auto pb-[40px] md:pb-16 pt-1" data-aos="fade-up">
     <h2
@@ -79,14 +79,21 @@
     <x-client.catalog.shared.color-palette :colors="$colors" />
 @endif
 
+@php($installationSteps = \App\Domains\Catalog\Domain\ProductInstallationSteps::filled($product->installation_steps))
+@if ($installationSteps !== [])
 <x-client.shared.product-guide-tabs>
     <x-slot:install>
-        <x-client.catalog.products.ngoi-am-duong.installation-guide :hide-title="true" />
+        <x-client.catalog.shared.roof-installation-guide :hide-title="true" :steps="$installationSteps" />
     </x-slot:install>
     <x-slot:applications>
         <x-client.catalog.products.ngoi-am-duong.applications :hide-title="true" />
     </x-slot:applications>
 </x-client.shared.product-guide-tabs>
+@else
+<div class="pb-8 md:pb-16">
+    <x-client.catalog.products.ngoi-am-duong.applications />
+</div>
+@endif
 
 <x-client.catalog.products.ngoi-am-duong.weight-calculator :dinh-muc="$dinhMuc" />
 

@@ -6,9 +6,14 @@
 - **Liên hệ and Showroom** show embedded Google Maps instead of static map pictures; the admin contact page no longer has the map picture upload.
 - **Zalo** uses the blue Zalo icon (`public/assets/images/zalo-icon.svg`), the floating button now shows on desktop too, and both showroom address blocks have a "Chat Zalo" button.
 - **Contact form email** sets Reply-To to the customer's address.
+- **Quy trình đặt hàng** is built in HTML from editable steps instead of the two SVG pictures (which stay in `public/assets/images` but are no longer used).
+- **Product detail pages** show the projects chosen for that product; a product with none still shows the 6 latest projects. Ngói âm dương, hài văn miếu and hài cổ show their own 3-step concrete/wooden roof installation guide with working roof tabs, and hide it when the product has none (the old placeholder steps are gone).
+- **Account**: changing the email on the account page asks to verify the new address; after verification customers land on the order page, or on the account page while online ordering is off; the Google buttons are hidden and the Google route refuses when the OAuth client is not configured; sign-in, sign-up, password reset and password change requests are rate limited.
 
 ### Added
 - **One-command deploy** (`scripts/deploy.ps1`, `scripts/deploy.sh`) with database backup, health check and automatic code rollback.
+- **Admin › Giao diện › Quy trình đặt hàng** (`admin.pages.ordering_process.*`, table `page_ordering_process`): steps with optional branches. Until it is first saved, the page shows the original process.
+- **"Nội dung riêng của trang chi tiết"** card on every product edit page (`admin.products.detail-extras.update`): projects for the product (table `product_projects`) and, for the three tile lines, installation steps with images (`products.installation_steps`). Both new tables are in the content archive.
 
 ## 0.7.0 (2026-10-12)
 

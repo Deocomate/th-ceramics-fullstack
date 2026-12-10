@@ -139,6 +139,7 @@
                     </button>
                 </form>
 
+                @if (\App\Domains\Identity\Http\Client\AuthController::googleSignInConfigured())
                 <!-- Divider -->
                 <div class="flex items-center justify-center space-x-4 my-6">
                     <div class="h-px bg-gray-200 flex-grow"></div>
@@ -165,6 +166,7 @@
                     </svg>
                     Tiếp tục với Google
                 </a>
+                @endif
 
                 <!-- Register Link -->
                 <p class="text-center text-sm text-gray-600 mt-2 font-roboto">

@@ -137,6 +137,7 @@ return [
             ['label' => 'Về chúng tôi', 'icon' => 'info', 'route' => 'admin.pages.ve_chung_toi.edit', 'active' => ['admin.pages.ve_chung_toi.*']],
             ['label' => 'Xưởng sản xuất', 'icon' => 'building', 'route' => 'admin.pages.factory.edit', 'active' => ['admin.pages.factory.*']],
             ['label' => 'Liên hệ', 'icon' => 'mail', 'route' => 'admin.pages.contact.edit', 'active' => ['admin.pages.contact.*']],
+            ['label' => 'Quy trình đặt hàng', 'icon' => 'clipboard', 'route' => 'admin.pages.ordering_process.edit', 'active' => ['admin.pages.ordering_process.*']],
             ['heading' => 'Khối dùng chung'],
             ['label' => 'Giá trị vượt trội', 'icon' => 'sparkles', 'route' => 'admin.gia-tri-vuot-troi.index', 'active' => ['admin.gia-tri-vuot-troi.*']],
             ['label' => 'Giải thưởng & Thành tựu', 'icon' => 'badge', 'route' => 'admin.giai-thuong-thanh-tuu.index', 'active' => ['admin.giai-thuong-thanh-tuu.*']],

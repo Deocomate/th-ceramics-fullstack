@@ -23,4 +23,6 @@
             </div>
         </form>
     </div>
+
+    <x-admin.catalog.product-detail-extras :product="$product" />
 </x-admin.layouts.app>

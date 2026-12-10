@@ -53,7 +53,7 @@
   />
 
   <x-client.catalog.shared.journey-video :video="$journeyVideo ?? null" />
-  <x-client.content.shared.works-simple :show-nav="true" />
+  <x-client.content.shared.works-simple :show-nav="true" :product="$product" />
 
   <section id="bang-kich-thuoc" class="w-[85%] max-w-[1320px] mx-auto pb-16 lg:pb-24 pt-0 md:pt-4">
     <div class="text-center mb-8 md:mb-16" data-aos="fade-up">

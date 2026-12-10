@@ -15,6 +15,7 @@
             'admin.pages.factory.' => 'client.factory',
             'admin.pages.contact.' => 'client.contact',
             'admin.pages.faq' => 'client.faq',
+            'admin.pages.ordering_process.' => 'client.dich-vu.quy-trinh-dat-hang',
             'admin.ngoi-am-duong' => 'client.products.ngoi-am-duong.index',
             'admin.mau-sac-ngoi-am-duong' => 'client.products.ngoi-am-duong.index',
             'admin.dinh-muc-ngoi-am-duong' => 'client.products.ngoi-am-duong.index',

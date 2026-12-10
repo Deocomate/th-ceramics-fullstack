@@ -180,19 +180,19 @@ Route::name('client.')->middleware('throttle:client-pages')->group(function () {
         Route::middleware('guest')->group(function () {
             // Login
             Route::get('/dang-nhap', [AuthController::class, 'showLogin'])->name('login');
-            Route::post('/dang-nhap', [AuthController::class, 'login'])->name('login.post');
+            Route::post('/dang-nhap', [AuthController::class, 'login'])->middleware('throttle:10,1')->name('login.post');
 
             // Register
             Route::get('/dang-ky', [AuthController::class, 'showRegister'])->name('register');
-            Route::post('/dang-ky', [AuthController::class, 'register'])->name('register.post');
+            Route::post('/dang-ky', [AuthController::class, 'register'])->middleware('throttle:5,1')->name('register.post');
 
             // Forgot Password
             Route::get('/quen-mat-khau', [AuthController::class, 'showForgotPassword'])->name('forgot-password');
-            Route::post('/quen-mat-khau', [AuthController::class, 'sendResetLink'])->name('forgot-password.post');
+            Route::post('/quen-mat-khau', [AuthController::class, 'sendResetLink'])->middleware('throttle:5,1')->name('forgot-password.post');
 
             // Reset Password
             Route::get('/dat-lai-mat-khau/{token}', [AuthController::class, 'showResetPassword'])->name('reset-password');
-            Route::post('/dat-lai-mat-khau', [AuthController::class, 'resetPassword'])->name('reset-password.post');
+            Route::post('/dat-lai-mat-khau', [AuthController::class, 'resetPassword'])->middleware('throttle:5,1')->name('reset-password.post');
 
             // Google OAuth
             Route::get('/google', [AuthController::class, 'redirectToGoogle'])->name('google');
@@ -211,7 +211,7 @@ Route::name('client.')->middleware('throttle:client-pages')->group(function () {
             // --- TRANG TÀI KHOẢN CỦA TÔI ---
             Route::get('/cua-toi', [UserProfileController::class, 'index'])->name('profile');
             Route::post('/cua-toi/cap-nhat-thong-tin', [UserProfileController::class, 'updateProfile'])->name('profile.update');
-            Route::post('/cua-toi/doi-mat-khau', [UserProfileController::class, 'updatePassword'])->name('password.update');
+            Route::post('/cua-toi/doi-mat-khau', [UserProfileController::class, 'updatePassword'])->middleware('throttle:6,1')->name('password.update');
             Route::post('/cua-toi/cap-nhat-anh', [UserProfileController::class, 'updateAvatar'])->name('profile.update-avatar');
         });
     });

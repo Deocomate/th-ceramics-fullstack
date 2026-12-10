@@ -2,7 +2,7 @@
 
 namespace App\View\Components\Client\Shared;
 
-use App\Domains\Content\Infrastructure\Models\Project;
+use App\Domains\Catalog\Infrastructure\Models\Product;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 use Illuminate\View\Component;
@@ -13,13 +13,9 @@ class WorksSimple extends Component
 
     public bool $showNav;
 
-    public function __construct($projects = null, bool $showNav = false)
+    public function __construct($projects = null, bool $showNav = false, ?Product $product = null)
     {
-        if ($projects !== null) {
-            $this->works = $projects instanceof Collection ? $projects : collect($projects);
-        } else {
-            $this->works = Project::query()->latest()->take(6)->get();
-        }
+        $this->works = Works::resolveProjects($projects, $product);
         $this->showNav = $showNav;
     }
 
