@@ -104,7 +104,7 @@
                                 hài văn miếu</a>
                             <a href="{{ route('client.products.phu-kien-ngoi.index') }}"
                                 class="text-white font-normal break-words hover:text-secondary transition-colors">Phụ
-                                kiện mái</a>
+                                kiện ngói</a>
                             <a href="{{ route('client.products.linh-vat-phong-thuy.index') }}"
                                 class="text-white font-normal break-words hover:text-secondary transition-colors">Linh
                                 vật phong thủy</a>
@@ -116,12 +116,15 @@
                             <a href="{{ route('client.products.gach-trang-tri.index') }}"
                                 class="text-white font-normal break-words hover:text-secondary transition-colors">Gạch
                                 trang trí</a>
+                            <a href="{{ route('client.products.gach-co-bat-trang.index') }}"
+                                class="text-white font-normal break-words hover:text-secondary transition-colors">Gạch
+                                cổ Bát Tràng</a>
                             <a href="{{ route('client.products.lan-can-gom-su.index') }}"
                                 class="text-white font-normal break-words hover:text-secondary transition-colors">Lan
                                 can gốm sứ</a>
                             <a href="{{ route('client.products.den-gom-su.index') }}"
                                 class="text-white font-normal break-words hover:text-secondary transition-colors">Đèn
-                                vườn gốm sứ</a>
+                                gốm sứ</a>
                         </div>
                     </div>
                 </div>
