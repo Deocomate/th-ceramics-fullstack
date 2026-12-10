@@ -88,18 +88,20 @@
             <li class="group relative aspect-square rounded-lg overflow-hidden bg-gray-100 border-2 border-transparent shadow-sm cursor-grab active:cursor-grabbing select-none" draggable="true" data-gallery-item>
                 <img src="" alt="" class="w-full h-full object-cover pointer-events-none" data-gallery-img>
                 <span class="hidden absolute top-1.5 left-1.5 px-2 py-0.5 rounded bg-[#A31D1D] text-white text-[10px] font-bold shadow" data-gallery-cover-badge>Ảnh bìa</span>
-                <span class="hidden absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold shadow" data-gallery-new-badge>Mới</span>
-                <span class="absolute bottom-1.5 right-1.5 min-w-[1.25rem] px-1 py-0.5 rounded bg-black/60 text-white text-[10px] font-bold text-center" data-gallery-position></span>
-                <div class="absolute top-1.5 right-1.5 flex gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 transition-opacity">
-                    <button type="button" class="w-7 h-7 flex items-center justify-center rounded-full bg-white/90 text-amber-500 hover:bg-white shadow text-sm" title="Đặt làm ảnh bìa" data-gallery-make-cover>★</button>
-                    <button type="button" class="w-7 h-7 flex items-center justify-center rounded-full bg-white/90 text-gray-600 hover:bg-white shadow" title="Lên trước" data-gallery-move="-1">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+                <div class="absolute top-1.5 right-1.5 flex items-center gap-1">
+                    <span class="hidden px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold shadow" data-gallery-new-badge>Mới</span>
+                    <span class="min-w-[1.25rem] px-1 py-0.5 rounded bg-black/60 text-white text-[10px] font-bold text-center" data-gallery-position></span>
+                </div>
+                <div class="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-1 px-1 pt-4 pb-1.5 bg-gradient-to-t from-black/60 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 transition-opacity">
+                    <button type="button" class="w-6 h-6 shrink-0 flex items-center justify-center rounded-full disabled:opacity-40 disabled:cursor-not-allowed bg-white/90 text-amber-500 hover:bg-white shadow text-xs" title="Đặt làm ảnh bìa" data-gallery-make-cover>★</button>
+                    <button type="button" class="w-6 h-6 shrink-0 flex items-center justify-center rounded-full disabled:opacity-40 disabled:cursor-not-allowed bg-white/90 text-gray-600 hover:bg-white shadow" title="Lên trước" data-gallery-move="-1">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
                     </button>
-                    <button type="button" class="w-7 h-7 flex items-center justify-center rounded-full bg-white/90 text-gray-600 hover:bg-white shadow" title="Ra sau" data-gallery-move="1">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                    <button type="button" class="w-6 h-6 shrink-0 flex items-center justify-center rounded-full disabled:opacity-40 disabled:cursor-not-allowed bg-white/90 text-gray-600 hover:bg-white shadow" title="Ra sau" data-gallery-move="1">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                     </button>
-                    <button type="button" class="w-7 h-7 flex items-center justify-center rounded-full bg-red-600 text-white hover:bg-red-700 shadow" title="Bỏ ảnh này" data-gallery-remove>
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+                    <button type="button" class="w-6 h-6 shrink-0 flex items-center justify-center rounded-full disabled:opacity-40 disabled:cursor-not-allowed bg-red-600 text-white hover:bg-red-700 shadow" title="Bỏ ảnh này" data-gallery-remove>
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
             </li>
