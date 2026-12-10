@@ -41,6 +41,32 @@ class Project extends Model
         return $this->category();
     }
 
+    /**
+     * Splits every image into gallery rows, alternating rows of 2 and 4.
+     * A row is only left with one image when the project has a single image,
+     * so no row ever ends with an empty slot.
+     *
+     * @return list<list<string>>
+     */
+    public function galleryRows(): array
+    {
+        $remaining = array_values($this->images ?? []);
+        $rows = [];
+
+        while ($remaining !== []) {
+            $count = count($remaining);
+            $size = min(count($rows) % 2 === 0 ? 2 : 4, $count);
+
+            if ($count - $size === 1) {
+                $size = 3;
+            }
+
+            $rows[] = array_splice($remaining, 0, $size);
+        }
+
+        return $rows;
+    }
+
     /** Area for display, e.g. "1.250 m²" or "85,5 m²"; null when unknown. */
     public function formattedArea(): ?string
     {

@@ -83,82 +83,38 @@
       <h2 class="text-[26px] md:text-[34px] font-arima font-medium text-primary">Không gian đa chiều</h2>
     </div>
 
-    @php $images = $project->images ?? []; $count = count($images); @endphp
+    @php
+      $images = $project->images ?? [];
+      $number = 0;
+      $wideFirst = true;
+    @endphp
 
-    @if($count >= 3)
-    <!-- Row 1: 3 cols (2+1) -->
-    <div class="hidden md:grid grid-cols-3 gap-3 mb-3" data-aos="fade-up">
-      <a href="{{ asset('storage/' . $images[0]) }}" class="glightbox col-span-2 aspect-[16/9] overflow-hidden block group"
-        data-gallery="project-gallery">
-        <img src="{{ asset('storage/' . $images[0]) }}" alt="{{ $project->ten_du_an }} — ảnh 1"
-          onerror="this.onerror=null;this.src='{{ asset('assets/images/factory-01.webp') }}'"
-          class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-      </a>
-      <a href="{{ asset('storage/' . $images[1]) }}" class="glightbox aspect-[16/9] overflow-hidden block group"
-        data-gallery="project-gallery">
-        <img src="{{ asset('storage/' . $images[1]) }}" alt="{{ $project->ten_du_an }} — ảnh 2"
-          onerror="this.onerror=null;this.src='{{ asset('assets/images/factory-01.webp') }}'"
-          class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-      </a>
-    </div>
-
-    @if($count >= 7)
-    <!-- Row 2: 4 equal cols (images[2] through images[5]) -->
-    <div class="hidden md:grid grid-cols-4 gap-3 mb-3" data-aos="fade-up" data-aos-delay="80">
-      @for($i = 2; $i <= 5; $i++)
-      <a href="{{ asset('storage/' . $images[$i]) }}" class="glightbox aspect-square overflow-hidden block group"
-        data-gallery="project-gallery">
-        <img src="{{ asset('storage/' . $images[$i]) }}" alt="{{ $project->ten_du_an }} — ảnh {{ $i+1 }}"
-          onerror="this.onerror=null;this.src='{{ asset('assets/images/factory-01.webp') }}'"
-          class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-      </a>
-      @endfor
-    </div>
-
-    @if($count >= 8)
-    <!-- Row 3: 3 cols reversed (1+2) -->
-    <div class="hidden md:grid grid-cols-3 gap-3" data-aos="fade-up" data-aos-delay="160">
-      <a href="{{ asset('storage/' . $images[6]) }}" class="glightbox aspect-[16/9] overflow-hidden block group"
-        data-gallery="project-gallery">
-        <img src="{{ asset('storage/' . $images[6]) }}" alt="{{ $project->ten_du_an }} — ảnh 7"
-          onerror="this.onerror=null;this.src='{{ asset('assets/images/factory-01.webp') }}'"
-          class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-      </a>
-      <a href="{{ asset('storage/' . ($images[7] ?? $images[0])) }}" class="glightbox col-span-2 aspect-[16/9] overflow-hidden block group"
-        data-gallery="project-gallery">
-        <img src="{{ asset('storage/' . ($images[7] ?? $images[0])) }}" alt="{{ $project->ten_du_an }} — ảnh 8"
-          onerror="this.onerror=null;this.src='{{ asset('assets/images/factory-01.webp') }}'"
-          class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-      </a>
-    </div>
-    @endif
-    @else
-    <!-- 3-6 images: show remaining in 3-col grid after Row 1 -->
-    <div class="hidden md:grid grid-cols-3 gap-3" data-aos="fade-up" data-aos-delay="80">
-      @for($i = 2; $i < $count; $i++)
-      <a href="{{ asset('storage/' . $images[$i]) }}" class="glightbox aspect-[16/9] overflow-hidden block group"
-        data-gallery="project-gallery">
-        <img src="{{ asset('storage/' . $images[$i]) }}" alt="{{ $project->ten_du_an }} — ảnh {{ $i+1 }}"
-          onerror="this.onerror=null;this.src='{{ asset('assets/images/factory-01.webp') }}'"
-          class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-      </a>
-      @endfor
-    </div>
-    @endif
-
-    @else
-    <!-- Simple grid for 1-2 images -->
-    <div class="hidden md:grid grid-cols-2 gap-3" data-aos="fade-up">
-      @foreach($images as $img)
-      <a href="{{ asset('storage/' . $img) }}" class="glightbox aspect-[16/9] overflow-hidden block group"
-        data-gallery="project-gallery">
-        <img src="{{ asset('storage/' . $img) }}" alt="{{ $project->ten_du_an }}"
-          onerror="this.onerror=null;this.src='{{ asset('assets/images/factory-01.webp') }}'"
-          class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-      </a>
+    <!-- Desktop: every image, each row fills the full width at one height -->
+    <div class="hidden md:flex flex-col gap-3">
+      @foreach($project->galleryRows() as $row)
+      @php
+        $rowClass = match (count($row)) {
+            1 => 'grid-cols-1 aspect-[16/9]',
+            2 => ($wideFirst ? 'grid-cols-[2fr_1fr]' : 'grid-cols-[1fr_2fr]') . ' aspect-[8/3]',
+            3 => 'grid-cols-3 aspect-[4/1]',
+            default => 'grid-cols-4 aspect-[4/1]',
+        };
+        if (count($row) === 2) {
+            $wideFirst = ! $wideFirst;
+        }
+      @endphp
+      <div class="grid grid-rows-1 gap-3 {{ $rowClass }}" data-aos="fade-up">
+        @foreach($row as $img)
+        <a href="{{ asset('storage/' . $img) }}" class="glightbox relative min-w-0 min-h-0 overflow-hidden block group"
+          data-gallery="project-gallery">
+          <img src="{{ asset('storage/' . $img) }}" alt="{{ $project->ten_du_an }} — ảnh {{ ++$number }}"
+            onerror="this.onerror=null;this.src='{{ asset('assets/images/factory-01.webp') }}'"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        </a>
+        @endforeach
+      </div>
       @endforeach
     </div>
-    @endif
 
     <!-- Mobile: Swiper carousel -->
     <div class="md:hidden" data-aos="fade-up">
