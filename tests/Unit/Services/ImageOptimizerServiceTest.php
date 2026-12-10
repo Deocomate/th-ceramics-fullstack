@@ -72,6 +72,24 @@ class ImageOptimizerServiceTest extends TestCase
         $this->assertSame(2560, $this->service->presetForFile('trang_chu/banner/hero.jpg')['max_width']);
     }
 
+    public function test_it_stores_a_webp_that_is_already_within_limits_unchanged(): void
+    {
+        $file = UploadedFile::fake()->image('ready.webp', 1200, 800);
+
+        $path = $this->service->optimize($file, 'du_an/images');
+
+        $this->assertSame(file_get_contents($file->getRealPath()), Storage::disk('public')->get($path));
+    }
+
+    public function test_it_still_resizes_a_webp_larger_than_the_preset(): void
+    {
+        $path = $this->service->optimize(UploadedFile::fake()->image('big.webp', 2400, 1600), 'du_an/images');
+
+        [$width] = getimagesizefromstring(Storage::disk('public')->get($path));
+
+        $this->assertSame(2000, $width);
+    }
+
     public function test_it_generates_clean_seo_filename(): void
     {
         $file = UploadedFile::fake()->image('Ảnh Gốm Sứ Bát Tràng Đẹp 2026.jpg');

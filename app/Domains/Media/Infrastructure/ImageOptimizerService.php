@@ -78,7 +78,12 @@ class ImageOptimizerService
             $filename = $this->generateSeoFilename($file, $slug, 'webp');
             $targetPath = $directory !== '' ? $directory.'/'.$filename : $filename;
 
-            $encoded = $this->encodeWebpUnderLimit($file->getRealPath() ?: $file->getPathname(), $preset);
+            $source = $file->getRealPath() ?: $file->getPathname();
+            // The admin browser already sends WebP within the limits; encoding it
+            // again costs seconds per image and times out on large galleries.
+            $encoded = $this->isReadyToStore($source, $preset)
+                ? (string) file_get_contents($source)
+                : $this->encodeWebpUnderLimit($source, $preset);
 
             if (! Storage::disk('public')->put($targetPath, $encoded)) {
                 throw new \RuntimeException('Unable to write the optimized image to public storage.');
@@ -191,6 +196,25 @@ class ImageOptimizerService
         }
 
         return (string) $encoded;
+    }
+
+    /**
+     * Whether a file can be stored byte for byte: a still WebP within the
+     * preset dimensions and size cap that carries no EXIF or XMP metadata.
+     *
+     * @param  array{max_width?: int, max_height?: int}  $preset
+     */
+    private function isReadyToStore(string $path, array $preset): bool
+    {
+        $dimensions = @getimagesize($path);
+        if ($dimensions === false || $dimensions[2] !== IMAGETYPE_WEBP || $this->exceedsLimits($path, $preset)) {
+            return false;
+        }
+
+        // An extended (VP8X) header flags animation (0x02), XMP (0x04) and EXIF (0x08).
+        $header = (string) file_get_contents($path, false, null, 0, 21);
+
+        return substr($header, 12, 4) !== 'VP8X' || (ord($header[20]) & 0x0E) === 0;
     }
 
     /**
