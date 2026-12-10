@@ -24,13 +24,13 @@ Push `main`, then run from the repository root on Windows:
 
 [`scripts/deploy.ps1`](../scripts/deploy.ps1) refuses to run unless the local checkout equals `origin/main` with no uncommitted changes (`-SkipTests` skips the local test run). It connects over SSH and runs [`scripts/deploy.sh`](../scripts/deploy.sh) from the commit being deployed. That script backs up the database to `../backups/deploys/` beside the deployment root (the last ten are kept), runs `composer install` only when `composer.lock` changed, enters maintenance only for dependency or migration changes, migrates, rebuilds caches and requests `/up`. It stops before touching anything when tracked files were edited on the server.
 
-One-time setup: add this to `~/.ssh/config`, taking the account from the private deployment report. Without an SSH key, `ssh` asks for the password on each deploy.
+One-time setup, taking the account from the private deployment report:
 
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\setup-deploy-key.ps1 -User <site-account>
 ```
-Host th-demo
-    HostName demo.thceramics.vn
-    User <site-account>
-```
+
+[`scripts/setup-deploy-key.ps1`](../scripts/setup-deploy-key.ps1) creates the key `~/.ssh/th_demo_deploy`, installs its public half on the server (the password is asked this one time) and writes the `th-demo` alias to `~/.ssh/config`. The key has no passphrase, so anyone who can read that file can log in as the site account; remove its line from the server's `~/.ssh/authorized_keys` if the machine is lost.
 
 The script does not back up media and does not run one-time data commands; do those by hand when a release needs them.
 
